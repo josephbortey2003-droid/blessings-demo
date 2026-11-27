@@ -143,6 +143,24 @@ form.card { background: var(--paper); border-radius: 10px; padding: 28px; min-wi
 .tip { display: flex; gap: 12px; align-items: flex-start; background: var(--cream); border: 1px dashed var(--gold); border-radius: 8px; padding: 14px; margin-bottom: 16px; font-size: 15.5px; }
 .tip svg { width: 24px; height: 24px; flex: none; color: var(--red); margin-top: 2px; }
 
+.look { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gtk { margin-top: 26px; padding: 22px 24px; background: var(--sand); border-radius: 8px; }
+.gtk h3 { font-size: 24px; margin-bottom: 10px; }
+.gtk ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink); }
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(23,18,15,.88); display: grid; place-items: center; padding: 16px; }
+.lb[hidden] { display: none; }
+.lb-in { position: relative; max-width: 560px; width: 100%; }
+.lb-in img { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 8px; background: #000; }
+.lb-x { position: absolute; top: -14px; right: -6px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font: 700 26px/1 var(--sans); cursor: pointer; z-index: 1; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: #fff; flex-wrap: wrap; }
+.lb-bar b { font: 400 22px/1.1 var(--serif); }
+.picked { display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--gold); border-radius: 8px; padding: 10px; margin-bottom: 16px; font-size: 15.5px; }
+.picked[hidden] { display: none; }
+.picked img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; flex: none; }
+.picked span { flex: 1; min-width: 0; }
+.picked button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--sand); font: 700 20px/1 var(--sans); cursor: pointer; flex: none; }
+.own { display: flex; gap: 10px; align-items: center; font: 600 15px/1.3 var(--sans); margin: -4px 0 16px; }
+.own input { width: 20px; height: 20px; accent-color: var(--red); }
 footer { background: var(--ink); color: #bdb2a6; padding-block: 36px 110px; text-align: center; font-size: 15.5px; }
 footer b { display: block; font: 400 32px/1 var(--serif); color: #fff; margin-bottom: 10px; }
 footer b i { font-style: normal; color: var(--red); }
@@ -198,7 +216,7 @@ footer a { color: #fff; }
 
 <div class="hero" id="top"><div class="wrap bento">
   <div class="lead rv">
-    <img src="img/boho-pink.webp" alt="Boho braids with pink and silver curls, done at Blessings Hair Braids" width="900" height="1284" fetchpriority="high">
+    <img src="img/boho-pink-lg.webp" alt="Boho braids with pink and silver curls, done at Blessings Hair Braids" width="1400" height="1998" fetchpriority="high">
     <div class="txt"><h1>Neat braids. Gentle hands. Fair prices.</h1><p>African hair braiding on Mammoth Road in Lowell, for women, men and kids.</p></div>
   </div>
   <div class="side">
@@ -209,14 +227,14 @@ footer a { color: #fff; }
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="sh rv"><div><span class="eyebrow">Done in our chair</span><h2>Our work</h2></div><p>Clean parts, full braids and curls. Real styles from real clients.</p></div>
+  <div class="sh rv"><div><span class="eyebrow">Done in our chair</span><h2>Our work</h2></div><p>Clean parts, full braids and curls. Tap any look to book it.</p></div>
   <div class="gal">
-    <figure class="rv"><img src="img/box-ombre.webp" alt="Long knotless box braids with grey ombré ends" loading="lazy" width="900" height="1500"><figcaption>Box braids, ombré</figcaption></figure>
-    <figure class="rv"><img src="img/stitch-pink.webp" alt="Stitch cornrows with pink and silver braiding hair" loading="lazy" width="900" height="664"><figcaption>Stitch braids</figcaption></figure>
-    <figure class="rv"><img src="img/boho-updo.webp" alt="Boho braids styled up in a curly bun" loading="lazy" width="900" height="1106"><figcaption>Boho, styled up</figcaption></figure>
-    <figure class="rv"><img src="img/boho-long.webp" alt="Long boho braids with loose curls" loading="lazy" width="900" height="960"><figcaption>Boho braids</figcaption></figure>
-    <figure class="rv"><img src="img/boho-curls.webp" alt="Goddess braids with curly ends" loading="lazy" width="900" height="900"><figcaption>Goddess braids</figcaption></figure>
-    <figure class="rv"><img src="img/boho-pink.webp" alt="Boho braids with pink and silver curls" loading="lazy" width="900" height="1284"><figcaption>Colour boho</figcaption></figure>
+    <figure class="rv"><button type="button" class="look" data-img="img/box-ombre.webp" data-name="Box braids, ombré" aria-label="View Box braids, ombré"><img src="img/box-ombre.webp" alt="Long knotless box braids with grey ombré ends" loading="lazy"></button><figcaption>Box braids, ombré</figcaption></figure>
+    <figure class="rv"><button type="button" class="look" data-img="img/stitch-pink.webp" data-name="Stitch braids" aria-label="View Stitch braids"><img src="img/stitch-pink.webp" alt="Stitch cornrows with pink and silver braiding hair" loading="lazy"></button><figcaption>Stitch braids</figcaption></figure>
+    <figure class="rv"><button type="button" class="look" data-img="img/boho-updo.webp" data-name="Boho, styled up" aria-label="View Boho, styled up"><img src="img/boho-updo.webp" alt="Boho braids styled up in a curly bun" loading="lazy"></button><figcaption>Boho, styled up</figcaption></figure>
+    <figure class="rv"><button type="button" class="look" data-img="img/boho-long.webp" data-name="Boho braids" aria-label="View Boho braids"><img src="img/boho-long.webp" alt="Long boho braids with loose curls" loading="lazy"></button><figcaption>Boho braids</figcaption></figure>
+    <figure class="rv"><button type="button" class="look" data-img="img/boho-curls.webp" data-name="Goddess braids" aria-label="View Goddess braids"><img src="img/boho-curls.webp" alt="Goddess braids with curly ends" loading="lazy"></button><figcaption>Goddess braids</figcaption></figure>
+    <figure class="rv"><button type="button" class="look" data-img="img/boho-pink.webp" data-name="Colour boho" aria-label="View Colour boho"><img src="img/boho-pink.webp" alt="Boho braids with pink and silver curls" loading="lazy"></button><figcaption>Colour boho</figcaption></figure>
   </div>
 </div></section>
 
@@ -232,7 +250,7 @@ footer a { color: #fff; }
     <div class="row rv"><div><h3>Loc retwist</h3><p>Retwist and tidy-up for your locs.</p></div><a href="#book" data-style="Loc retwist">Ask price →</a></div>
     <div class="row rv"><div><h3>Men's braids</h3><p>Box braids and cornrows for men.</p></div><a href="#book" data-style="Men's braids">Ask price →</a></div>
   </div>
-  <p class="note rv"><b>Need the braiding hair?</b> Ask when you book. We can provide it, or you can bring your own.</p>
+  <div class="gtk rv"><h3>Good to know</h3><ul><li><b>Braiding hair:</b> we can provide it, or bring your own. Just say which when you book.</li><li><b>Prices:</b> confirmed on WhatsApp once we see the style, length and size you want.</li><li><b>Kids welcome:</b> first braids too.</li><li><b>Need to reschedule?</b> Message us and we'll find a new day.</li></ul></div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -274,8 +292,10 @@ footer a { color: #fff; }
     <div class="map rv"><iframe title="Map: Blessings Hair Braids, Lowell MA" src="https://www.google.com/maps?q=358+Mammoth+Rd,+Lowell,+MA+01854&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
   <form class="card rv" id="form" novalidate>
+    <div class="picked" id="picked" hidden><img id="pkimg" alt=""><span>Look picked: <b id="pkname"></b></span><button type="button" id="pkx" aria-label="Remove picked look">×</button></div>
     <label class="f"><span>Style</span><select name="style" id="style">
-      <option>Knotless / box braids</option><option>Boho / goddess braids</option><option>Cornrows / stitch braids</option><option>Crochet</option><option>Kinky braids</option><option>Alicia Keys braids</option><option>Loc retwist</option><option>Men's braids</option><option>Kids' braids</option><option>Something else</option></select></label>
+      <option>Knotless / box braids</option><option>Boho / goddess braids</option><option>Cornrows / stitch braids</option><option>Crochet</option><option>Kinky braids</option><option>Alicia Keys braids</option><option>Loc retwist</option><option>Men's braids</option><option>Kids' braids</option><option>Something else</option><option>Not sure, help me choose</option></select></label>
+    <label class="own"><input type="checkbox" name="own" checked> I have my own picture of the style</label>
     <div class="two">
       <label class="f"><span>Your name</span><input name="name" autocomplete="name"></label>
       <label class="f"><span>Best day</span><select name="day"><option>Any day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
@@ -288,6 +308,7 @@ footer a { color: #fff; }
   </form>
 </div></section>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Look" hidden><div class="lb-in"><button type="button" class="lb-x" id="lbx" aria-label="Close">×</button><img id="lbimg" alt=""><div class="lb-bar"><b id="lbname"></b><button type="button" class="cta" id="lbbook">Book this look</button></div></div></div>
 <footer><b>Blessings<i>.</i></b>Hair Braids · 358 Mammoth Rd, Lowell, MA · <a href="tel:+19783758983" style="white-space:nowrap">(978) 375-8983</a><br>Mon – Sat 9am – 7pm</footer>
 <div class="dock"><a class="call" href="tel:+19783758983">Call</a><a class="bk" href="#book">Book a chair</a></div>
 
@@ -305,14 +326,33 @@ footer a { color: #fff; }
   const sel = document.getElementById('style');
   document.querySelectorAll('[data-style]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.style; }));
   document.querySelectorAll('a[href="#book"]').forEach(a => { if (/child/i.test(a.textContent)) a.addEventListener('click', () => { sel.value = "Kids' braids"; }); });
+  // lightbox + Book this look
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbname = document.getElementById('lbname');
+  let cur = null, picked = null;
+  const closeLb = () => { lb.hidden = true; if (cur) cur.focus(); };
+  document.querySelectorAll('.look').forEach(b => b.onclick = () => { cur = b; lbimg.src = b.dataset.img; lbimg.alt = b.dataset.name; lbname.textContent = b.dataset.name; lb.hidden = false; document.getElementById('lbbook').focus(); });
+  document.getElementById('lbx').onclick = closeLb;
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+  const pk = document.getElementById('picked');
+  document.getElementById('lbbook').onclick = () => {
+    picked = { img: cur.dataset.img, name: cur.dataset.name };
+    document.getElementById('pkimg').src = picked.img; document.getElementById('pkname').textContent = picked.name; pk.hidden = false;
+    const n = picked.name.toLowerCase();
+    sel.value = /box/.test(n) ? 'Knotless / box braids' : /stitch/.test(n) ? 'Cornrows / stitch braids' : 'Boho / goddess braids';
+    document.querySelector('#form input[name=own]').checked = false;
+    lb.hidden = true; document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+  };
+  document.getElementById('pkx').onclick = () => { picked = null; pk.hidden = true; };
   const f = document.getElementById('form'), err = document.getElementById('err');
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (!f.name.value.trim()) { err.textContent = 'Please add your name.'; err.classList.add('show'); f.name.focus(); return; }
     err.classList.remove('show');
     const L = ["Hi Blessings Hair Braids, I'd like to book.", 'Style: ' + f.style.value, 'Name: ' + f.name.value.trim(), 'Best day: ' + f.day.value, 'Hair: ' + f.hair.value];
+    if (picked) L.push('Look from your site: ' + picked.name + ' ' + new URL(picked.img, location.href).href);
     if (f.note.value.trim()) L.push('Details: ' + f.note.value.trim());
-    L.push("(I'll attach a picture of the style)");
+    if (f.own.checked) L.push("(I'll attach my own picture of the style)");
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener');
   });
 })();
